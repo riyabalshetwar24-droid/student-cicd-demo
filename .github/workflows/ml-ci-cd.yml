@@ -1,4 +1,4 @@
-name: Student CI-CD Pipeline
+name: Student Placement Prediction CI-CD
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 jobs:
 
   test:
-    name: CI - Test Application
+    name: CI - Validate, Train, Test and Evaluate
     runs-on: ubuntu-latest
 
     steps:
@@ -25,17 +25,30 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Train ML Model
+      - name: Code Quality Check
+        run: |
+          flake8 train.py predict.py app.py test_model.py
+
+      - name: Validate Data and Train Model
         run: |
           python train.py
 
-      - name: Run Prediction
+      - name: Check Required Model File
+        run: |
+          test -f model/placement_model.pkl
+
+      - name: Test Prediction
         run: |
           python predict.py
 
       - name: Run Automated Tests
         run: |
-          pytest
+          pytest -v
+
+      - name: Test Prediction API
+        run: |
+          python -c "from app import app; client = app.test_client(); response = client.get('/health'); assert response.status_code == 200; print('Prediction API check passed')"
+
 
   deploy:
     name: CD - Deploy Application
@@ -49,4 +62,5 @@ jobs:
 
       - name: Deploy Application
         run: |
-          echo "Student Placement ML Application deployed successfully!"
+          echo "Student Placement Prediction Application deployed successfully!"
+          echo "All quality checks passed."
