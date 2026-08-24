@@ -1,6 +1,5 @@
 import os
 
-import pandas as pd
 
 from app import app
 from predict import predict_placement
@@ -74,3 +73,4 @@ def test_prediction_api():
     assert "probability" in data
 
     assert data["placement"] in [0, 1]
+    
