@@ -73,4 +73,3 @@ def test_prediction_api():
     assert "probability" in data
 
     assert data["placement"] in [0, 1]
-    

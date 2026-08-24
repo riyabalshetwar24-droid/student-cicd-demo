@@ -55,4 +55,3 @@ if __name__ == "__main__":
         f"Placement Probability: "
         f"{result['probability']:.2f}"
     )
-    
